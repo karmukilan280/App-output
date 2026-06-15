@@ -1,0 +1,59 @@
+PATIENT (1) -------- (M) APPOINTMENT
+
+DOCTOR (1) --------- (M) APPOINTMENT
+
+APPOINTMENT (1) ---- (M) NOTIFICATION
+
+ADMIN manages PATIENT, DOCTOR, and APPOINTMENT
++-------------------+         +----------------------+
+|      PATIENT      |         |       DOCTOR         |
++-------------------+         +----------------------+
+| PK patient_id     |         | PK doctor_id         |
+| name              |         | doctor_name          |
+| email             |         | specialization       |
+| phone             |         | email                |
+| age               |         | phone                |
+| gender            |         | availability         |
+| address           |         +----------------------+
++-------------------+                    |
+          |                              |
+          | 1                        1   |
+          |                              |
+          | M                        M   |
++----------------------------------------+
+|            APPOINTMENT                 |
++----------------------------------------+
+| PK appointment_id                      |
+| FK patient_id                          |
+| FK doctor_id                           |
+| appointment_date                       |
+| appointment_time                       |
+| status                                 |
++----------------------------------------+
+                    |
+                    | 1
+                    |
+                    | M
+      +----------------------------+
+      |       NOTIFICATION         |
+      +----------------------------+
+      | PK notification_id         |
+      | FK appointment_id          |
+      | type (Email/SMS)           |
+      | message                    |
+      | sent_date                  |
+      +----------------------------+
+
++-------------------+
+|       ADMIN       |
++-------------------+
+| PK admin_id       |
+| username          |
+| password          |
+| role              |
++-------------------+
+
+ADMIN manages:
+   -> PATIENT
+   -> DOCTOR
+   -> APPOINTMENT
